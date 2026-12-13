@@ -16,6 +16,7 @@
 
 package com.github.tommyettinger.ds;
 
+import com.github.tommyettinger.digital.BitConversion;
 import com.github.tommyettinger.ds.support.util.PartialParser;
 
 import java.util.Collection;
@@ -216,17 +217,16 @@ public class IdentityObjectOrderedMap<K, V> extends ObjectObjectOrderedMap<K, V>
 
 	/**
 	 * Returns an index &gt;= 0 and &lt;= {@link #mask} for the specified {@code item}.
-	 * <p>
-	 * This particular overload relies on the naturally-random nature of {@link System#identityHashCode(Object)}, and just
-	 * masks the identity hash code so only the lower bits are used. This should be fine because the identity hash code
-	 * defaults to a decent random number generator for its output, so it should collide over all bits very rarely, and
-	 * collide only over the masked bits somewhat rarely.
+	 * <br>
+	 * Even though {@link System#identityHashCode(Object)} normally returns a random-seeming value, it can't be relied
+	 * to do this on some platforms. As a result, this acts exactly like its parent except that it uses
+	 * {@code System.identityHashCode(item)} instead of {@code item.hashCode()}.
 	 *
-	 * @param item a non-null Object; its identityHashCode is used here
+	 * @param item a potentially-null Object; its identityHashCode is used here
 	 */
 	@Override
 	protected int place(Object item) {
-		return (System.identityHashCode(item) & mask);
+		return BitConversion.imul(System.identityHashCode(item) ^ hashMultiplier, 0xFAB9E45B) >>> shift;
 	}
 
 	@Override

@@ -16,6 +16,7 @@
 
 package com.github.tommyettinger.ds;
 
+import com.github.tommyettinger.digital.BitConversion;
 import com.github.tommyettinger.ds.support.util.PartialParser;
 
 import java.util.Collection;
@@ -120,9 +121,18 @@ public class IdentityOrderedSet<T> extends ObjectOrderedSet<T> {
 		super(other, offset, count);
 	}
 
+	/**
+	 * Returns an index &gt;= 0 and &lt;= {@link #mask} for the specified {@code item}.
+	 * <br>
+	 * Even though {@link System#identityHashCode(Object)} normally returns a random-seeming value, it can't be relied
+	 * to do this on some platforms. As a result, this acts exactly like its parent except that it uses
+	 * {@code System.identityHashCode(item)} instead of {@code item.hashCode()}.
+	 *
+	 * @param item a potentially-null Object; its identityHashCode is used here
+	 */
 	@Override
 	protected int place(Object item) {
-		return System.identityHashCode(item) & mask;
+		return BitConversion.imul(System.identityHashCode(item) ^ hashMultiplier, 0xFAB9E45B) >>> shift;
 	}
 
 	@Override
