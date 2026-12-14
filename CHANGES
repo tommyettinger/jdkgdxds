@@ -1,4 +1,7 @@
 [2.1.9]
+- Because System.identityHashCode() can actually be very limited on some platforms, IdentitySet/Map now mix identity hash codes like how ObjectSet/Map would.
+
+[2.1.9]
 - Some fixes were applied to Junction and StringJunction for some rare cases.
 - The dependency on digital is now 0.10.3, which only might have different output for one Interpolator type (the cubic Hermite spline, used by `smooth`). Everything else in that version is a new method, not a change.
 
