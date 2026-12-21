@@ -1,5 +1,6 @@
-[2.1.9]
+[2.1.10]
 - Because System.identityHashCode() can actually be very limited on some platforms, IdentitySet/Map now mix identity hash codes like how ObjectSet/Map would.
+- The dependency on digital is now 0.10.4, which is fully backward-compatible with digital 0.10.3 .
 
 [2.1.9]
 - Some fixes were applied to Junction and StringJunction for some rare cases.

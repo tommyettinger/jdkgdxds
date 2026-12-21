@@ -29,7 +29,7 @@ and both projects are Apache-licensed. Note that FastUtil won't work on all plat
 
 Gradle dependency (for all platforms except GWT):
 ```
-api "com.github.tommyettinger:jdkgdxds:2.1.9"
+api "com.github.tommyettinger:jdkgdxds:2.1.10"
 ```
 
 For GWT, see "How do I get it?" below, or use TeaVM instead.
@@ -84,7 +84,8 @@ There's `IntFloatMap`, `IntFloatOrderedMap`, `IntIntMap`, `IntIntOrderedMap`, `I
 `IntObjectMap`, `IntObjectOrderedMap`, `LongFloatMap`, `LongFloatOrderedMap`, `LongIntMap`, `LongIntOrderedMap`,
 `LongLongMap`, `LongLongOrderedMap`, `LongObjectMap`, and `LongObjectOrderedMap`, so I hope that's enough. Then again, there's
 still `ObjectFloatMap`, `ObjectFloatOrderedMap`, `ObjectIntMap`, `ObjectIntOrderedMap`, `ObjectLongMap`, and
-`ObjectLongOrderedMap` for the primitive-valued maps with Object keys. There's `IdentityObjectMap` and `IdentityObjectOrderedMap`,
+`ObjectLongOrderedMap` for the primitive-valued maps with Object keys. There's `IdentityObjectMap` and
+`IdentityObjectOrderedMap`, as well as `Set` variants on these,
 which compare keys by reference identity (not by `equals()`) and hash their keys using their identity hash code. There's the
 unusual `HolderSet` and `HolderOrderedSet`, which take an "extractor" function when constructed and use it to hash items by an
 extracted value; this lets you, for example, make a HolderSet of "Employee" objects and look up a full Employee given only their
@@ -218,7 +219,7 @@ gdx-liftoff to create projects, or you are otherwise making a project yourself a
 
 Stable releases use the Gradle dependency:
 ```
-api "com.github.tommyettinger:jdkgdxds:2.1.9"
+api "com.github.tommyettinger:jdkgdxds:2.1.10"
 ```
 You can use `implementation` instead of `api` if you don't use the `java-library` plugin.
 It may not need the JitPack repository to be specified in some cases; if it can't be found, you may need the repository
@@ -226,8 +227,8 @@ It may not need the JitPack repository to be specified in some cases; if it can'
 Jdkgdxds has dependencies (which, on platforms other than GWT, are downloaded automatically by Gradle, Maven, or most
 other common JVM build tools) on [digital](https://github.com/tommyettinger/digital), which provides common math code
 meant for use by multiple projects, and [funderby](https://github.com/tommyettinger/funderby), which has Java 8 functional interfaces for primitive types.
-The version for the `digital` dependency is 0.10.3 (you can specify it manually with the core dependency
-`api "com.github.tommyettinger:digital:0.10.3"`). Funderby has only changed a bit since its initial release, and is on version
+The version for the `digital` dependency is 0.10.4 (you can specify it manually with the core dependency
+`api "com.github.tommyettinger:digital:0.10.4"`). Funderby has only changed a bit since its initial release, and is on version
 0.1.2 (you can specify it manually with `implementation "com.github.tommyettinger:funderby:0.1.2"`).
 The digital dependency is also distributed via JitPack; the funderby dependency still uses Maven Central, which is the
 `mavenCentral()` repo in Gradle.
@@ -235,8 +236,8 @@ The digital dependency is also distributed via JitPack; the funderby dependency 
 If you have an HTML module, add:
 ```
 implementation "com.github.tommyettinger:funderby:0.1.2:sources"
-implementation "com.github.tommyettinger:digital:0.10.3:sources"
-implementation "com.github.tommyettinger:jdkgdxds:2.1.9:sources"
+implementation "com.github.tommyettinger:digital:0.10.4:sources"
+implementation "com.github.tommyettinger:jdkgdxds:2.1.10:sources"
 ```
 to its
 dependencies, and in its `GdxDefinition.gwt.xml` (in the HTML module), add
@@ -280,7 +281,7 @@ on what your other dependencies use, to your project or its core module (if ther
 project). If you have an HTML module, add:
 ```
 implementation "com.github.tommyettinger:funderby:0.1.2:sources"
-implementation "com.github.tommyettinger:digital:0.10.3:sources"
+implementation "com.github.tommyettinger:digital:0.10.4:sources"
 implementation "com.github.tommyettinger:jdkgdxds:1e8e71a629:sources"
 ```
 to its
@@ -295,7 +296,7 @@ replaced with other commits shown on JitPack. If you need a commit dependency on
 need to exclude the implicit dependency from jdkgdxds on digital and rely on your explicit version of digital:
 ```
 implementation "com.github.tommyettinger:digital:$digitalCommitHashVersion"
-implementation('com.github.tommyettinger:jdkgdxds:2.1.9'){
+implementation('com.github.tommyettinger:jdkgdxds:2.1.10'){
     exclude group: 'com.github.tommyettinger', module: 'digital'
 }
 ```
